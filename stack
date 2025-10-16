@@ -1,0 +1,84 @@
+using System;
+
+public class Node<T>
+{
+    public T Data { get; set; }
+    public Node<T> Next { get; set; }
+
+    public Node(T data)
+    {
+        Data = data;
+        Next = null;
+    }
+}
+
+public class Stack<T>
+{
+    private Node<T> _top;
+
+    public void Push(T item)
+    {
+        Node<T> newNode = new Node<T>(item);
+        newNode.Next = _top;
+        _top = newNode;
+    }
+
+    public T Pop()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Stack is empty");
+
+        T data = _top.Data;
+        _top = _top.Next;
+        return data;
+    }
+
+    public T Peek()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Stack is empty");
+
+        return _top.Data;
+    }
+
+    public bool IsEmpty()
+    {
+        return _top == null;
+    }
+
+    public void PrintStack()
+    {
+        if (IsEmpty())
+        {
+            Console.WriteLine("Stack is empty");
+            return;
+        }
+
+        Console.Write("Stack: ");
+        Node<T> current = _top;
+        while (current != null)
+        {
+            Console.Write(current.Data + " ");
+            current = current.Next;
+        }
+        Console.WriteLine();
+    }
+}
+
+class ProgramStack
+{
+    static void Main()
+    {
+        Stack<int> stack = new Stack<int>();
+        stack.Push(1);
+        stack.Push(2);
+        stack.Push(3);
+
+        stack.PrintStack(); 
+        Console.WriteLine($"Stack Peek: {stack.Peek()}"); // 3
+        Console.WriteLine($"Stack Pop: {stack.Pop()}");   // 3
+        Console.WriteLine($"Stack Pop: {stack.Pop()}");   // 2
+
+        stack.PrintStack(); 
+    }
+}
