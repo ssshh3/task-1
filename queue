@@ -1,0 +1,88 @@
+using System;
+
+public class Node<T>
+{
+    public T Data { get; set; }
+    public Node<T> Next { get; set; }
+
+    public Node(T data)
+    {
+        Data = data;
+        Next = null;
+    }
+}
+
+public class Queue<T>
+{
+    private Node<T> _front;
+    private Node<T> _rear;
+
+    public void Enqueue(T item)
+    {
+        Node<T> newNode = new Node<T>(item);
+
+        if (IsEmpty())
+        {
+            _front = _rear = newNode;
+        }
+        else
+        {
+            _rear.Next = newNode;
+            _rear = newNode;
+        }
+    }
+
+    public T Dequeue()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Queue is empty");
+
+        T data = _front.Data;
+        _front = _front.Next;
+
+        if (_front == null)
+            _rear = null;
+
+        return data;
+    }
+
+    public bool IsEmpty()
+    {
+        return _front == null;
+    }
+
+    public void PrintQueue()
+    {
+        if (IsEmpty())
+        {
+            Console.WriteLine("Queue is empty");
+            return;
+        }
+
+        Console.Write("Queue: ");
+        Node<T> current = _front;
+        while (current != null)
+        {
+            Console.Write(current.Data + " ");
+            current = current.Next;
+        }
+        Console.WriteLine();
+    }
+}
+
+class ProgramQueue
+{
+    static void Main()
+    {
+        Queue<string> queue = new Queue<string>();
+        queue.Enqueue("first");
+        queue.Enqueue("second");
+        queue.Enqueue("third");
+
+        queue.PrintQueue();
+        Console.WriteLine($"Queue Dequeue: {queue.Dequeue()}"); // first
+        Console.WriteLine($"Queue Dequeue: {queue.Dequeue()}"); // second
+
+        queue.PrintQueue(); 
+    }
+}
